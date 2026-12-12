@@ -163,7 +163,7 @@ body {
   color: #cfe6da; text-shadow: 0 2px 10px #000;
 }
 .hint-line {
-  position: absolute; bottom: 196px; left: 50%; transform: translateX(-50%);
+  position: absolute; bottom: 234px; left: 50%; transform: translateX(-50%);
   background: rgba(8, 30, 40, 0.88); border: 1px solid rgba(255, 233, 168, 0.45);
   border-radius: 999px; padding: 8px 20px; font-size: 15.5px; white-space: nowrap; z-index: 4;
 }
@@ -171,7 +171,7 @@ body {
 
 /* hand of cards */
 .hand {
-  position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%);
   display: flex; justify-content: center; align-items: flex-end; z-index: 4;
 }
 .card {

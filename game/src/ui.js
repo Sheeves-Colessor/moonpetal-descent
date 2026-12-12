@@ -188,7 +188,8 @@ const NODE_META = {
 };
 
 function nodePos(node) {
-  const x = node.cols === 1 ? 440 : 100 + (node.col / (node.cols - 1)) * 680;
+  const jitter = ((node.row * 37 + node.col * 53) % 41) - 20;
+  const x = node.cols === 1 ? 440 : 100 + (node.col / (node.cols - 1)) * 680 + jitter;
   const y = 500 - node.row * 56;
   return { x, y };
 }
@@ -217,7 +218,8 @@ function renderMap() {
       ${reachable.has(node.id) ? `data-node="${node.id}"` : ""}
       title="${meta.label} — floor ${node.row + 1}">
       ${icon(meta.icon, node.kind === "boss" ? 36 : 27)}
-      <span class="node-label">${meta.label}</span></div>`;
+      ${reachable.has(node.id) || run.atNode === node.id || node.kind === "boss"
+        ? `<span class="node-label">${meta.label}</span>` : ""}</div>`;
   }).join("");
   const legend = Object.entries(NODE_META).slice(0, 6)
     .map(([, m]) => `<div>${icon(m.icon, 16)} ${m.label}</div>`).join("");
@@ -517,7 +519,7 @@ function renderShop() {
   const shop = game.shop;
   const cards = shop.cards.map((item, i) => `
     <div class="shop-item">
-      ${cardHtml(makeCard(item.id), { attrs: item.sold ? "" : `data-buy-card="${i}"`, cls: item.sold ? "unplayable" : "" })}
+      ${cardHtml(makeCard(item.id), { attrs: item.sold ? "" : `data-buy-card="${i}"`, cls: item.sold || run.gold < item.price ? "unplayable" : "" })}
       ${item.sold ? `<div class="sold-tag">SOLD</div>`
         : `<div class="price-tag">${icon("coin", 17)} ${item.price}</div>`}
     </div>`).join("");
@@ -927,6 +929,7 @@ export function stageShot(shot, seed) {
   game.combat = combat;
   game.selected = null;
   game.busy = false;
+  combat.row = 4;
   combat.turn = 2;
   combat.playerStatus.strength = 2;
   combat.playerBlock = 8;
