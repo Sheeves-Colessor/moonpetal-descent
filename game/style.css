@@ -336,7 +336,7 @@ body {
 .relic-offer .relic-text { font-size: 14.5px; line-height: 1.4; color: #f7ead0; }
 .deck-grid {
   display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
-  max-width: 1080px; margin: 26px auto 0; max-height: 470px; overflow-y: auto; padding: 14px;
+  max-width: 1080px; margin: 22px auto 0; max-height: 438px; overflow-y: auto; padding: 14px;
 }
 .deck-grid .card { width: 150px; height: 212px; }
 .deck-grid .card .card-art { height: 62px; }
